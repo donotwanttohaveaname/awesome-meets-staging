@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFD166">
+<title>Awesome Meets staging</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; padding: 20px; background: #FFD166; color: #171717; font: 500 17px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  form { width: min(420px, 100%); padding: 30px 28px 26px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -28px rgba(23, 23, 23, .45); }
+  h1 { margin: 0 0 6px; font: 700 30px/1.1 "Space Grotesk", Inter, system-ui, sans-serif; letter-spacing: -.03em; }
+  p { margin: 0 0 18px; color: #404040; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px; }
+  input { width: 100%; padding: 13px 14px; border: 0; border-radius: 14px; background: #FFF3CF; color: inherit; font: inherit; }
+  input:focus { outline: 3px solid #FF8C42; outline-offset: 1px; }
+  button { width: 100%; margin-top: 14px; padding: 14px 18px; border: 0; border-radius: 999px; background: linear-gradient(100deg, #E8590C, #D11E6E); color: #fff; font: 700 17px/1 "Space Grotesk", Inter, system-ui, sans-serif; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  #no { min-height: 1.5em; margin: 12px 0 0; color: #B3261E; font-weight: 600; }
+  a { color: inherit; text-underline-offset: 3px; }
+  small { display: block; margin-top: 14px; color: #525252; font-size: 14px; }
+</style>
+</head>
+<body data-lock="am-staging-lock">
+<form id="f" hidden autocomplete="off">
+  <h1>This is staging.</h1>
+  <p>The test copy of awesomemeets.com. It opens with the&nbsp;password.</p>
+  <label for="p">Password</label>
+  <input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+  <button id="b" type="submit">Open staging</button>
+  <p id="no" role="alert"></p>
+  <small>Looking for the real thing? <a href="https://awesomemeets.com/">awesomemeets.com</a></small>
+</form>
+<script>
+(function () {
+  var S = 'A+vXMDt/HEo6fXc6c6Ru/g==', N = 600000, D = 'ufLHhv5ExsuULY/aMYPT7/DY1ZYLC49tTG08+ByZ1oYoKqv985xqyZfejqCADs3cS/MxPVzcG1A5f6rhg+QBouhHyYmXACQp5BSznyg/1GapT1OUQIT0w2uE4Kzgi+UX8EcnFv0Ou5tOXnNrHCO7c4OrMu/07nNyofLItbt1Tp18bgFVb3zoD2HFtVY2z/NVwCUOIQM+R339xxC13+Qpyu/zVFSEzoi8P/+vSRMYU3THkKMEbCe5ngbpnQsnnhbVUbi+HraVmugHVj3yrVJFufjZJWU8rTr5FOTdcoTrE5wAAOk11SnqsEnY5q0xN5PQVYcLmw7BimdnGj+TmQsGzucd/rRtdBYz/iXEkGEfhid4/50tW/h0ouW24LGNuVVyAS5W0/Wkuul2bQt+HM+tN8flJWfzgAU8jtaLqUsCiWJ3pZ7OuTwqOe1yq9vWQqPQcU+bE9pi1LUPJIGVuBLKapRK26wlmyefOhM2Bl3lamhcOUGACZkWTh6rcw2LauxO0zSxJqbMEdkq8D/5/qYHmYpI16Jx0g9CgsPznPupDvAtmv7NqCyVoBX+ihHSScI1Y+seGYS1oM1HJvR9nQPJldqj6JEydKTO18+tPlvo/C5EglZ4w9agKHY/WUC9w8XzbSkZLPOK1VwFp6ljbhg750tKKno8caIvhGHRi7qLYEZNbjiGJr04pstB8WGc3XKtG7riGgdgTt8r4VGyWv2YeV45cXt8zeMW8feu05HsLeFZ1QCQPO5m1ZomefMPpYkQhOmxQ6Wy6bATmXjCg4Bj33HC4WsJ8rz7zCY5uAX0m/kDYLK5mC/xflGmUPxx06uoT96go5INUz8hU9OkXSbsqvSJH9CGkZ00jzSXhrtjkhQzf3ZGG6xVaVVgCZW1T4LOGgEve5TLEHfQ0a4Y2WgJQ4YCddkih987c1lFs0qYaBhb9guWnbbELliIZXApxsxRii1NPEqe3hq7WdGK6ITqnXL4gt2Jjg89uQTds1KP/T/172iqPsTKxyIc/flewDB/ROFQIWL9tdJANMHiBX2KfS1+jp5TNluoA43WUcFQLdKejJLBSOxPNq0PCcRHECP434fu36WYe4xPjRrhncDcBX3oG3UDi1FYDAI92kUC6sUQ0+BHepEurHC5rT+CNhOZwbZSS4ml+wrCVDzlA9Dx/8Ug4BxN6GAecJVNeyJlg14oK2byrM9SLL/A6u9D7C0b1WLhNcgVbnkJHge3vSWXmMv7iy3S', K = 'am-staging-key';
+  var form = document.getElementById('f'), input = document.getElementById('p'), button = document.getElementById('b'), no = document.getElementById('no');
+  function bytes(s) { var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
+  function text(a) { var s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function unseal(raw) {
+    return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (k) {
+      var d = bytes(D);
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, k, d.slice(12));
+    }).then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+  // Only once this small page has finished loading: written earlier, the real page would be added to it instead of taking its place.
+  function show(html) {
+    function write() { document.open(); document.write(html); document.close(); }
+    if (document.readyState === 'complete') write(); else window.addEventListener('load', write);
+  }
+  function ask() { form.hidden = false; try { input.focus(); } catch (e) {} }
+  if (!window.crypto || !crypto.subtle) { form.hidden = false; no.textContent = 'This browser can’t open staging. Try a newer one.'; return; }
+  var kept = null;
+  try { kept = localStorage.getItem(K); } catch (e) {}
+  if (kept) unseal(bytes(kept)).then(show, function () { try { localStorage.removeItem(K); } catch (e) {} ask(); });
+  else ask();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    no.textContent = '';
+    button.disabled = true;
+    crypto.subtle.importKey('raw', new TextEncoder().encode(input.value.trim()), 'PBKDF2', false, ['deriveBits'])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: bytes(S), iterations: N, hash: 'SHA-256' }, k, 256); })
+      .then(function (bits) {
+        var raw = new Uint8Array(bits);
+        return unseal(raw).then(function (html) { try { localStorage.setItem(K, text(raw)); } catch (e) {} show(html); });
+      })
+      .catch(function () { button.disabled = false; no.textContent = 'That’s not it. Try again.'; input.select(); });
+  });
+})();
+</script>
+</body>
+</html>

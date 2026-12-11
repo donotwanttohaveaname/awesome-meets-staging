@@ -1,0 +1,3 @@
+# The staging copy of awesomemeets.com. Every page says "noindex": not for search results.
+User-agent: *
+Disallow:
