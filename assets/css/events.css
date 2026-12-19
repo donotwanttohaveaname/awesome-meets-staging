@@ -137,3 +137,54 @@ html.nx-past .ev-page--o .nx-header .logo img { filter: none; }
   .ev-tile { width: 88px; }
 }
 @media (prefers-reduced-motion: reduce) { .ev-page *, .ev-page *::before { animation: none !important; transition: none !important; } }
+
+/* ---------- the year on one screen: the fuller the month, the louder its colour ---------- */
+.ev-year { display: flex; align-items: center; min-height: calc(100svh - var(--head)); padding-block: clamp(20px, 4vh, 56px); background: var(--page); scroll-margin-top: var(--head); }
+.ev-year h2, .ev-brief h2 { font-size: clamp(1.8rem, min(3.9vw, 7vh), 3.8rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.ev-mos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 16px); margin: clamp(14px, 3vh, 36px) 0 0; padding: 0; list-style: none; }
+.ev-mo { border-radius: 20px; font-family: var(--font-heading); line-height: 1.2; }
+.ev-mo a, .ev-mo--0 { display: flex; flex-direction: column; height: 100%; min-height: clamp(104px, 18.4vh, 190px); padding: clamp(10px, 1.9vh, 20px) clamp(12px, 1.4vw, 22px); }
+.ev-mo a { border-radius: inherit; color: var(--ink); text-decoration: none; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.ev-mo--1 a { background: var(--yellow); } .ev-mo--2 a { background: var(--orange); } .ev-mo--3 a { background: var(--pink); }
+.ev-mo--0 { border: 2px dashed var(--gray-300); color: var(--gray-600); }
+.ev-mo b { font-weight: 700; font-size: clamp(1.2rem, 1.9vw, 1.75rem); letter-spacing: -.03em; }
+.ev-mo strong { font-weight: 600; font-size: 1.02rem; }
+.ev-mo span { margin-top: auto; padding-top: 6px; font-family: var(--font-body); font-size: clamp(.95rem, 1.1vw, 1.08rem); }
+.ev-mo a:active { transform: scale(.97); }
+@media (hover: hover) { .ev-mo a:hover { transform: translateY(-4px) rotate(-1deg); } }
+
+/* ---------- the short version ---------- */
+.ev-brief { padding-block: clamp(34px, 7vh, 88px); background: #FFFFFF; }
+.ev-brief__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: clamp(26px, 4.6vw, 80px); }
+.ev-brief ul { display: grid; gap: 14px; margin: clamp(14px, 3vh, 32px) 0 0; padding: 0; list-style: none; font-size: clamp(1.06rem, 1.35vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.ev-table { overflow-x: auto; }
+.ev-table td { white-space: nowrap; }
+.ev-table table { width: 100%; border-collapse: collapse; font-size: clamp(1rem, 1.15vw, 1.1rem); line-height: 1.4; text-align: left; }
+.ev-table caption { padding-bottom: 12px; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.15rem, 1.6vw, 1.45rem); letter-spacing: -.02em; text-align: left; }
+.ev-table th, .ev-table td { padding: 10px 16px 10px 0; vertical-align: top; }
+.ev-table thead th { border-bottom: 2px solid var(--ink); font-weight: 600; }
+.ev-table tbody tr + tr > * { border-top: 1px solid var(--gray-200); }
+.ev-table a { color: var(--ink); text-underline-offset: 3px; }
+
+/* ---------- month headings, series that come back, the other way to meet ---------- */
+.ev-month__side { position: sticky; top: calc(var(--head) + 92px); }
+.ev-month__side h2 { position: static; } .ev-month h2 span { display: block; }
+.ev-lead { margin-top: 14px; font-size: 1.05rem; line-height: 1.5; text-wrap: pretty; }
+.ev-again { font-size: clamp(1.04rem, 1.25vw, 1.16rem); line-height: 1.55; }
+.ev-again a, .ev-towns a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.ev-by { max-width: 52ch; line-height: 1.5; }
+.ev-cta__in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4.4vw, 76px); }
+.ev-cta h2 { font-size: clamp(2rem, min(4.4vw, 8vh), 4.2rem); }
+.ev-towns { margin-top: 18px; font-size: clamp(1.02rem, 1.2vw, 1.12rem); line-height: 1.55; }
+.ev-cta figure { margin: 0; }
+.ev-cta img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 8px solid #FFFFFF; border-radius: 24px; rotate: 2deg; }
+.ev-cta blockquote { margin: 18px 0 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; }
+.ev-cta figcaption { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
+@media (max-width: 900px) {
+  .ev-year { min-height: 0; } .ev-brief__in, .ev-cta__in { grid-template-columns: minmax(0, 1fr); }
+  .ev-month__side { position: static; } .ev-month h2 span { display: inline; }
+}
+@media (max-width: 600px) { .ev-mos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ev-mo a, .ev-mo--0 { min-height: 118px; } .ev-mo span { overflow-wrap: anywhere; } }
+/* the table on a narrow laptop and a phone: tighter, and on a phone the city is on the card only */
+@media (max-width: 1100px) { .ev-table th, .ev-table td { padding-right: 12px; } .ev-table tr > :last-child { padding-right: 0; } }
+@media (max-width: 600px) { .ev-table tr > :nth-child(3) { display: none; } }
