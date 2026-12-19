@@ -170,16 +170,14 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 
 /* ---------- 5. why bother: Anna's own text, the good outcomes are the big thing ---------- */
 .nx-why { background: var(--page); }
-.nx-why__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 12px clamp(24px, 5vw, 80px); }
-.nx-why__top p { max-width: 46ch; margin: 0; font-size: clamp(1rem, min(1.45vw, 2.7vh), 1.35rem); line-height: 1.45; color: var(--gray-700); text-wrap: pretty; }
-.nx-why__top strong { color: var(--ink); }
-p.nx-why__big { margin: clamp(20px, 5.4vh, 60px) 0 0; font-family: var(--font-heading); font-size: clamp(1.9rem, min(4.7vw, 8.2vh), 4.7rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
-.nx-why__big small { display: block; margin-bottom: .5em; font-family: var(--font-body, inherit); font-size: clamp(1rem, min(1.45vw, 2.7vh), 1.35rem); font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--gray-700); }
+.nx-why__top p { max-width: 68ch; margin: clamp(12px, 2.6vh, 28px) 0 0; font-size: clamp(1.04rem, min(1.6vw, 2.9vh), 1.5rem); line-height: 1.45; color: var(--gray-700); text-wrap: pretty; }
+.nx-why__top strong { display: block; margin-top: .25em; color: var(--ink); }
+p.nx-why__big { margin: clamp(22px, 5vh, 56px) 0 0; font-family: var(--font-heading); font-size: clamp(1.9rem, min(4.7vw, 8.2vh), 4.7rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
+.nx-why__big small { display: block; margin-bottom: .4em; font-family: var(--font-body, inherit); font-size: clamp(1.04rem, min(1.6vw, 2.9vh), 1.5rem); font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--gray-700); }
 .nx-why mark { --m: var(--yellow); padding: 0 .06em; background: linear-gradient(transparent 56%, var(--m) 56%, var(--m) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .nx-why__big mark:nth-of-type(2) { --m: var(--orange); }
 .nx-why__big mark:nth-of-type(3) { --m: var(--pink); }
-p.nx-why__last { margin: clamp(18px, 4.6vh, 52px) 0 0; font-family: var(--font-heading); font-size: clamp(1.15rem, min(2.1vw, 3.9vh), 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
-@media (max-width: 700px) { .nx-why__top { grid-template-columns: minmax(0, 1fr); } }
+p.nx-why__last { margin: clamp(22px, 5vh, 56px) 0 0; font-family: var(--font-heading); font-size: clamp(1.15rem, min(2.1vw, 3.9vh), 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
 .nx-why__lines { margin-top: clamp(18px, 5vh, 56px); }
 .nx-why__lines > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: baseline; gap: 8px clamp(24px, 5vw, 80px); padding-block: clamp(14px, 3.8vh, 40px); border-top: 2px solid var(--ink); }
 .nx-why__lines h3 { font-size: clamp(1.4rem, min(3.2vw, 5.4vh), 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
