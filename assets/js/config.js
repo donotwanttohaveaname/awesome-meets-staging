@@ -21,7 +21,7 @@
  *   (months count from 0: 9 = October, 10 = November)
  */
 window.AM = {
-  version: 'v3.26 · 13 Dec 2026',
+  version: 'v3.28 · 19 Dec 2026',
 
   // Same Apps Script web app as the sign-up page on awesomemarketers.fi. Saves to the private Sheet.
   endpoint: 'https://script.google.com/macros/s/AKfycbxtaKFKri4vSEVKIYB3x26mPwqlUhfttJb2140a12CwglzSUaJkGkIJ9X_Kt9nRFGAW/exec',
@@ -29,55 +29,52 @@ window.AM = {
   // 'waitlist' = collect emails for the next round. 'open' = show the sign-up form until closesAt.
   mode: 'open',   // December sign-ups opened 3 Nov 2026 (Anna: "open sign ups for december, say we close sign ups on november 23 and will match everyone by november 30", same form as November)
 
-  // The round that already happened. Shown while the waitlist is open.
-  // Round one was Awesome Autumn Meets, October 2026, 40 sign-ups (tab "Sign-ups").
+  // The round that already happened. Shown only while the waitlist is open.
   lastRound: {
-    key: 'november',       // the live count is read from this round's tab ("Sign-ups November")
-    label: 'November',
+    key: 'december',       // the live count is read from this round's tab ("Sign-ups December")
+    label: 'December',
     name: 'Awesome Meets',
-    month: 'November 2026',
-    signups: 42,           // shown if the live count cannot be reached (42 on 28 Oct 2026, TEST rows not counted)
-    countLabel: 'people signed up for November'
+    month: 'December 2026',
+    signups: 36,           // shown if the live count cannot be reached (30 from the form plus 6 carried over)
+    countLabel: 'people signed up for December'
   },
 
-  // The round being announced or running.
-  // November's values, for reference: opened 6 Oct 14:45, closed Mon 26 Oct 4PM, matched by Mon 2 Nov.
-  // AFTER Fri 27 Nov 10AM (moved from Mon 23 Nov to Wed 25 Nov on 18 Nov, to Thu 26 Nov on 24 Nov, then to Fri 27 Nov 10AM on 25 Nov 2026; Anna) the site turns back into the waitlist by itself, still saying "December": then set mode to
-  // 'waitlist', move December into lastRound (key 'december', its sign-up count) and put the next month into round.label.
-  round: {
-    key: 'december',       // sent with every sign-up; the backend saves this round to the tab "Sign-ups December" (R3)
-    label: 'December',     // "Sign up for December", "December sign-ups close in"
-    name: 'Awesome Meets',
-    opensAt: Date.UTC(2026, 10, 3, 11, 0, 0),    // opened Tue 3 Nov 2026 1PM Helsinki, for the progress bar
-    closesAt: Date.UTC(2026, 10, 27, 8, 0, 0),   // Fri 27 Nov 2026 10AM Helsinki (UTC+2)
-    closesLong: 'Friday 27 November at 10AM',
-    closesShort: 'Fri 27 Nov, 10AM',
-    matchedByLong: 'Monday 30 November',
-    meetWindow: 'December',
-    // The November form again (Anna, 3 Nov 2026: "November's form"): no days or times, the group picks them.
-    weeks: []
-  },
-
-  // The round that takes over BY ITSELF the moment `round.closesAt` passes (Anna, 26 Nov 2026: "sign ups are open all the
-  // time but the nearest matching date changes" and "switch sign up form for the new form when the time comes on friday").
-  // site.js swaps it in: the form stays open, the dates, the counter and the form's extra options become this round's.
-  // The backend must know the same key (R4 in awesome-meets-backend.gs). BEFORE THIS ROUND'S OWN CUT-OFF: move it into
-  // `round`, put the round that closed into `lastRound`, and write the round after it here. With no nextRound the site
-  // falls back to the email waitlist when a round closes.
+  // The round that is running. It hands over to nextRound by itself at closesAt (site.js).
   // January (Anna, 26 Nov 2026: "close wed jan 6, match by mon jan 11"; 4PM is Claude's choice, like the earlier weekday closes).
-  nextRound: {
+  round: {
     key: 'january',        // the backend saves this round to the tab "Sign-ups January" (R4)
-    label: 'January',
+    label: 'January',      // "Sign up for January", "January cut-off in"
     name: 'Awesome Meets',
-    opensAt: Date.UTC(2026, 10, 27, 8, 0, 0),    // the moment December's cut-off passes
+    opensAt: Date.UTC(2026, 10, 27, 8, 0, 0),    // the moment December's cut-off passed, for the progress bar
     closesAt: Date.UTC(2027, 0, 6, 14, 0, 0),    // Wed 6 Jan 2027 4PM Helsinki (UTC+2)
     closesLong: 'Wednesday 6 January at 4PM',
     closesShort: 'Wed 6 Jan, 4PM',
     matchedByLong: 'Monday 11 January',
     meetWindow: 'January',
-    weeks: [],
+    weeks: [],             // no days or times on the form, the group picks them (Anna, 3 Nov 2026: "November's form")
     extraActivities: ['Museum visit'],           // Anna: "the new form should have a new activity as an option - museum visit"
     notAlone: ['Museum visit']                   // Anna, 30 Nov 2026: "museum visit in january should never be picked up alone, there has to be another option chosen too"
+  },
+
+  // The round that takes over BY ITSELF the moment `round.closesAt` passes (Anna, 26 Nov 2026: "sign ups are open all the
+  // time but the nearest matching date changes"). site.js swaps it in: the form stays open, the dates, the counter and the
+  // form's extra options become this round's. The backend must know the same key FIRST (R5 in awesome-meets-backend.gs).
+  // BEFORE THIS ROUND'S OWN CUT-OFF: move it into `round`, put the round that closed into `lastRound`, and write the round
+  // after it here. With no nextRound the site falls back to the email waitlist when a round closes.
+  // All dates for 2027 are approved (Anna, 19 Dec 2026): ~/brain/own/awesome-meets/projects/calendar-2027.md
+  nextRound: {
+    key: 'february',       // the backend saves this round to the tab "Sign-ups February" (R5)
+    label: 'February',
+    name: 'Awesome Meets',
+    opensAt: Date.UTC(2027, 0, 6, 14, 0, 0),     // the moment January's cut-off passes
+    closesAt: Date.UTC(2027, 0, 27, 14, 0, 0),   // Wed 27 Jan 2027 4PM Helsinki (UTC+2)
+    closesLong: 'Wednesday 27 January at 4PM',
+    closesShort: 'Wed 27 Jan, 4PM',
+    matchedByLong: 'Monday 1 February',
+    meetWindow: 'February',
+    weeks: [],
+    extraActivities: ['Museum visit'],
+    notAlone: ['Museum visit']
   },
 
   // Recorded with every sign-up. Bump it whenever the data note on the form changes.

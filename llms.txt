@@ -15,7 +15,7 @@ Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an En
 
 - Where: it started in Helsinki, Finland, and for now a match is guaranteed only in the Helsinki region. Sign-ups are open from anywhere in Finland, and since December 2026 from Sweden (Stockholm), Belgium (Ghent, Antwerp, Brussels), Iceland (Reykjavík) and anywhere else: there it is only just rolling out, so a match is not guaranteed yet.
 - Round one: October 2026, for marketers from The Awesome Marketers community. 40 people joined.
-- Rounds so far: October, November and December 2026. Sign-ups are open all the time; each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round (January 2027: cut-off Wednesday 6 January, matches by Monday 11 January).
+- Rounds so far: October, November and December 2026. Sign-ups are open all the time; each round has a cut-off date, shown on the sign-up page. Sign up after it and you are in the next round (January 2027: cut-off Wednesday 6 January, matches by Monday 11 January; February 2027: cut-off Wednesday 27 January, matches by Monday 1 February).
 - Ratings: after a meetup each person rates it from 0 to 10. 93% of the ratings so far are a 9 or a 10.
 - Awesome Meets is not only for marketers: it is for anyone who wants to meet someone new who isn't a colleague, including tech professionals and internationals.
 
@@ -35,5 +35,8 @@ Awesome Meets is run by Anna Pogrebniak, founder of The Awesome Marketers, an En
 - [Networking in Stockholm](https://awesomemeets.com/networking-stockholm/): how Awesome Meets works in Stockholm, Sweden, and whether a match is guaranteed there
 - [Networking in Ghent](https://awesomemeets.com/networking-ghent/): how Awesome Meets works in Ghent, Belgium, and whether a match is guaranteed there
 - [Networking in Reykjavík](https://awesomemeets.com/networking-reykjavik/): how Awesome Meets works in Reykjavík, Iceland, and whether a match is guaranteed there
+- [Blog](https://awesomemeets.com/blog/): guides to business events in Helsinki and Finland in 2027, updated every night as events pass
+- [Networking events in Helsinki and Finland 2027](https://awesomemeets.com/blog/networking-events-helsinki-finland/): dates, places, prices, languages and how many people come
+- [Startup events in Helsinki and Finland 2027](https://awesomemeets.com/blog/startup-events-helsinki-finland/): Slush, ARCTIC15, Junction and smaller ones, with dates and prices
 - [Privacy policy](https://awesomemeets.com/data/): what is collected, who sees it, where it is kept and how long
 - [Terms](https://awesomemeets.com/terms/): the rules for taking part
