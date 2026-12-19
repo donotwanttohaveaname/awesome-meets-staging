@@ -172,12 +172,30 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-why { background: var(--page); }
 .nx-why__top p { max-width: 68ch; margin: clamp(12px, 2.6vh, 28px) 0 0; font-size: clamp(1.04rem, min(1.6vw, 2.9vh), 1.5rem); line-height: 1.45; color: var(--gray-700); text-wrap: pretty; }
 .nx-why__top strong { display: block; margin-top: .25em; color: var(--ink); }
-p.nx-why__big { margin: clamp(22px, 5vh, 56px) 0 0; font-family: var(--font-heading); font-size: clamp(1.9rem, min(4.7vw, 8.2vh), 4.7rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
-.nx-why__big small { display: block; margin-bottom: .4em; font-family: var(--font-body, inherit); font-size: clamp(1.04rem, min(1.6vw, 2.9vh), 1.5rem); font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--gray-700); }
 .nx-why mark { --m: var(--yellow); padding: 0 .06em; background: linear-gradient(transparent 56%, var(--m) 56%, var(--m) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.nx-why__big mark:nth-of-type(2) { --m: var(--orange); }
-.nx-why__big mark:nth-of-type(3) { --m: var(--pink); }
-p.nx-why__last { margin: clamp(22px, 5vh, 56px) 0 0; font-family: var(--font-heading); font-size: clamp(1.15rem, min(2.1vw, 3.9vh), 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+p.nx-why__last { margin: clamp(14px, 3.2vh, 36px) 0 0; font-family: var(--font-heading); font-size: clamp(1.15rem, min(2.1vw, 3.9vh), 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+/* what it might lead to: a sticker that changes with every press, and the four outcomes that fill up under the bar */
+.nx-odds { --tone: var(--orange); margin-top: clamp(16px, 4.2vh, 48px); }
+p.nx-odds__say { margin: 0; text-wrap: balance; font-size: clamp(1.04rem, min(1.6vw, 2.9vh), 1.5rem); line-height: 1.45; color: var(--gray-700); }
+p.nx-odds__out { display: flex; align-items: center; height: clamp(5.4rem, min(13vw, 21vh), 12rem); margin: 0; font-family: var(--font-heading); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; }
+.nx-odds__out span { padding: .1em .34em .16em; border-radius: .3em; background: var(--tone); font-size: clamp(2rem, min(6.4vw, 11.4vh), 6.6rem); rotate: var(--lean, -1.4deg); transform-origin: 20% 60%; }
+.nx-odds__out.is-long span { font-size: clamp(1.45rem, min(4.2vw, 7.4vh), 4.2rem); }
+.nx-odds__go { justify-content: flex-start; width: 100%; margin-top: clamp(8px, 1.6vh, 16px); border: 0; background: var(--yellow); text-align: left; --here: #FFFFFF; --mark: var(--orange); }
+.nx-odds__go[hidden] { display: none; }
+.nx-odds__go .nx-pair i { width: 1.5em; height: 1.5em; }
+.nx-odds__go.is-met .nx-pair i:last-child { border-style: solid; border-color: var(--tone); background: var(--tone); }
+.nx-odds__go.is-met .nx-pair i:last-child::before { scale: 1; background: var(--ink); }
+.nx-odds__go:active { transform: scale(.985); }
+.nx-odds__all { display: flex; flex-wrap: wrap; gap: 8px clamp(8px, 1vw, 14px); margin: clamp(12px, 2.4vh, 26px) 0 0; padding: 0; list-style: none; }
+.nx-odds__all li { padding: .34em .8em .4em; border: 2px solid transparent; border-radius: 999px; background: var(--pink); font-family: var(--font-heading); font-weight: 600; font-size: clamp(1rem, min(1.6vw, 2.9vh), 1.45rem); line-height: 1.2; letter-spacing: -.02em; }
+.nx-odds__all li:nth-child(2n) { background: var(--orange); }
+.is-on .nx-odds__all li:not(.is-got) { border: 2px dashed rgba(23, 23, 23, .35); background: none; color: var(--gray-700); }
+.nx-odds__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) {
+  .nx-odds__go:not(.is-met):hover .nx-pair i:last-child { border-style: solid; background: rgba(255, 255, 255, .6); }
+}
+@keyframes oddsSpin { from { transform: translateY(26%); opacity: .2; } }
+@keyframes oddsHit { 0% { transform: scale(.8) rotate(-5deg); } 55% { transform: scale(1.07) rotate(2deg); } 100% { transform: none; } }
 .nx-why__lines { margin-top: clamp(18px, 5vh, 56px); }
 .nx-why__lines > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: baseline; gap: 8px clamp(24px, 5vw, 80px); padding-block: clamp(14px, 3.8vh, 40px); border-top: 2px solid var(--ink); }
 .nx-why__lines h3 { font-size: clamp(1.4rem, min(3.2vw, 5.4vh), 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
@@ -865,7 +883,7 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   .nx .am-said__photo { transform-origin: 0 100%; animation: nxPop .6s var(--pop) .85s backwards; }
 
   /* ---------- waiting below the screen (only next.js puts .nx-wait on anything) ---------- */
-  .nx-wait .nx-wrap > h2, .nx-wait .nx-answer, .nx-wait .nx-steps li > *, .nx-wait .nx-bars > *, .nx-wait .nx-why__lines > div, .nx-wait .nx-why__top p, .nx-wait .nx-why__big, .nx-wait .nx-why__last, .nx-wait.nx-reply .nx-reply__in > *,
+  .nx-wait .nx-wrap > h2, .nx-wait .nx-answer, .nx-wait .nx-steps li > *, .nx-wait .nx-bars > *, .nx-wait .nx-why__lines > div, .nx-wait .nx-why__top p, .nx-wait .nx-odds > *, .nx-wait .nx-why__last, .nx-wait.nx-reply .nx-reply__in > *,
   .nx .prose > h2.nx-wait, .nx .prose > h2.nx-wait + * { opacity: 0; }
   .nx-wait .nx-steps::before { transform: scaleX(0); }
   .nx-wait .nx-steps li::before { transform: scale(0); }
@@ -896,7 +914,14 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   .nx-go .nx-why__lines > div:nth-child(3) { animation-delay: .48s; }
   .nx-go .nx-why__lines mark { animation: nxMark .8s var(--out) 1.15s backwards; }
   .nx-go .nx-why__top p { animation: nxWipe .8s var(--out) .15s backwards; }
-  .nx-go .nx-why__big { animation: nxWipe .9s var(--out) .3s backwards; }
+  .nx-go .nx-odds > * { animation: nxRise .6s var(--out) .3s backwards; }
+  .nx-go .nx-odds > .nx-odds__go { animation-delay: .5s; }
+  .nx-go .nx-odds > .nx-odds__all { animation-delay: .62s; }
+  .nx-odds__out.is-spin span { animation: oddsSpin .085s linear; }
+  .nx-odds__out.is-hit span { animation: oddsHit .55s var(--pop); }
+  .nx-odds__all li.is-new { animation: oddsHit .5s var(--pop); }
+  .nx-odds__go .nx-pair i:last-child { transition: background-color .25s ease, border-color .25s ease, translate .5s var(--pop); }
+  .nx-odds__go.is-busy .nx-pair i:last-child { translate: 1.1em 0; }
   .nx-go .nx-why__last { animation: nxWipe .8s var(--out) .55s backwards; }
   .nx-go .nx-why__last mark { animation: nxMark .8s var(--out) 1.15s backwards; }
   /* where are you: the same bars as the first screen, dealt in the same way */

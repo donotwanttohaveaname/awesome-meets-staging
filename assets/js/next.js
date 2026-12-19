@@ -243,6 +243,56 @@
     });
   }
 
+  // ---- "Why bother?": press the bar, meet someone, see what it led to. Nothing comes twice before all four are found.
+  (function () {
+    var box = document.getElementById('odds'), go = document.getElementById('oddsGo'), out = document.getElementById('oddsOut');
+    if (!box || !go || !out) return;
+    var items = [].slice.call(box.querySelectorAll('.nx-odds__all li')), word = out.firstElementChild, label = document.getElementById('oddsLabel'), say = document.getElementById('oddsSay');
+    var tones = ['var(--pink)', 'var(--orange)', 'var(--pink)', 'var(--orange)'], leans = ['-2deg', '1.4deg', '-1.4deg', '.6deg'];
+    var left = [], busy = false, first = true;
+    var show = function (i) {
+      word.innerHTML = items[i].innerHTML;
+      out.classList.toggle('is-long', items[i].textContent.length > 20);
+      box.style.setProperty('--tone', tones[i]);
+      out.style.setProperty('--lean', leans[i]);
+    };
+    var again = function (c) { out.classList.remove('is-spin', 'is-hit'); void out.offsetWidth; out.classList.add(c); };
+    var land = function (i) {
+      show(i);
+      again('is-hit');
+      items.forEach(function (li) { li.classList.remove('is-new'); });
+      items[i].classList.add('is-got', 'is-new');
+      go.classList.remove('is-busy');
+      go.classList.add('is-met');
+      label.innerHTML = left.length ? 'Meet someone&nbsp;else' : 'Go&nbsp;again';
+      say.textContent = 'It might lead to ' + items[i].textContent.replace(/\u00a0/g, ' ') + '.';
+      heartsFrom(word, left.length ? 4 : 10);
+      busy = false;
+    };
+    box.classList.add('is-on');
+    go.hidden = false;
+    go.addEventListener('click', function () {
+      if (busy) return;
+      busy = true;
+      if (!left.length) {
+        items.forEach(function (li) { li.classList.remove('is-got', 'is-new'); });
+        left = [0, 1, 2, 3];
+      }
+      // the first one is always a friend: the short, warm one. The rest come in any order.
+      var i = left.splice(first ? 2 : Math.floor(Math.random() * left.length), 1)[0], n = 0;
+      first = false;
+      go.classList.remove('is-met');
+      go.classList.add('is-busy');
+      if (calm) { land(i); return; }
+      (function spin() {
+        if (n++ > 7) { land(i); return; }
+        show((i + n) % 4);
+        again('is-spin');
+        setTimeout(spin, 60 + n * 12);
+      })();
+    });
+  })();
+
   // ---- "Where are you?": the hearts on the city stickers beat one after the other, only while that screen is in view,
   //      and a sticker lets a few hearts go when the pointer comes to it
   var where = document.getElementById('where');
