@@ -187,4 +187,4 @@ html.nx-past .ev-page--o .nx-header .logo img { filter: none; }
 @media (max-width: 600px) { .ev-mos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ev-mo a, .ev-mo--0 { min-height: 118px; } .ev-mo span { overflow-wrap: anywhere; } }
 /* the table on a narrow laptop and a phone: tighter, and on a phone the city is on the card only */
 @media (max-width: 1100px) { .ev-table th, .ev-table td { padding-right: 12px; } .ev-table tr > :last-child { padding-right: 0; } }
-@media (max-width: 600px) { .ev-table tr > :nth-child(3) { display: none; } }
+@media (max-width: 600px) { .ev-table tr > :nth-child(3) { display: none; } .ev-table th, .ev-table td { padding-right: 10px; } .ev-table tbody th { overflow-wrap: anywhere; min-width: 7em; } .ev-table table { font-size: .95rem; } }
