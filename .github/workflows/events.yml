@@ -27,3 +27,5 @@ jobs:
           git push
           # a push made by a workflow does not start a Pages build by itself
           gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Tell the owner when an article has run out of events
+        run: python3 tools/build_events.py --check

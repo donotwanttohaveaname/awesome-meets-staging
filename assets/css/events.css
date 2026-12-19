@@ -2,11 +2,11 @@
    One idea: every event wears a page from a tear-off calendar. Nothing else on the page is decoration. */
 
 .ev-page { --tile: var(--pink); }
-.ev-page--o { --hero: var(--orange); --tile: var(--yellow); }
-.ev-page--o .nx-header .logo__word span { color: var(--ink); }
-.ev-page--o .nx-header .logo img { filter: brightness(0) invert(1); }   /* the orange heart would vanish on orange */
-html.nx-past .ev-page--o .nx-header .logo__word span { color: var(--pink-deep); }
-html.nx-past .ev-page--o .nx-header .logo img { filter: none; }
+.ev-page--o { --hero: var(--orange); --tile: var(--yellow); } .ev-page--p { --hero: var(--pink); --tile: var(--yellow); }
+.ev-page--o .nx-header .logo__word span, .ev-page--p .nx-header .logo__word span { color: var(--ink); }
+.ev-page--o .nx-header .logo img, .ev-page--p .nx-header .logo img { filter: brightness(0) invert(1); }   /* the orange heart would vanish on orange */
+html.nx-past .ev-page--o .nx-header .logo__word span, html.nx-past .ev-page--p .nx-header .logo__word span { color: var(--pink-deep); }
+html.nx-past .ev-page--o .nx-header .logo img, html.nx-past .ev-page--p .nx-header .logo img { filter: none; }
 .ev-page [hidden] { display: none !important; }
 .ev-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -98,7 +98,7 @@ html.nx-past .ev-page--o .nx-header .logo img { filter: none; }
 .ev-posts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 22px); margin: clamp(10px, 2.2vh, 26px) 0 0; padding: 0; list-style: none; }
 .ev-post { grid-column: span 2; position: relative; display: flex; flex-direction: column; padding: clamp(18px, 3.2vh, 36px) clamp(18px, 2.4vw, 40px); border-radius: clamp(20px, 2.4vw, 32px); background: var(--pink); --tile: #FFFFFF; transition: transform .32s cubic-bezier(.16, 1, .3, 1); }
 .ev-post--o { background: var(--orange); } .ev-post--w { background: #FFFFFF; --tile: var(--yellow); }
-.ev-post:first-child:nth-last-child(-n+2), .ev-post:first-child:nth-last-child(2) ~ .ev-post { grid-column: span 3; }
+.ev-post:first-child:nth-last-child(-n+2), .ev-post:first-child:nth-last-child(2) ~ .ev-post, .ev-post:first-child:nth-last-child(4), .ev-post:first-child:nth-last-child(4) ~ .ev-post { grid-column: span 3; }   /* four articles: two and two */
 .ev-post__dates { display: flex; gap: 10px; }
 .ev-post__dates .ev-tile { width: clamp(66px, 5.8vw, 88px); border-radius: 15px; transition: rotate .4s cubic-bezier(.16, 1, .3, 1); }
 .ev-post__dates .ev-tile b { font-size: clamp(1.85rem, 2.7vw, 2.5rem); } .ev-post__dates .ev-tile--wide b { font-size: clamp(1.3rem, 1.7vw, 1.65rem); }
@@ -188,3 +188,21 @@ html.nx-past .ev-page--o .nx-header .logo img { filter: none; }
 /* the table on a narrow laptop and a phone: tighter, and on a phone the city is on the card only */
 @media (max-width: 1100px) { .ev-table th, .ev-table td { padding-right: 12px; } .ev-table tr > :last-child { padding-right: 0; } }
 @media (max-width: 600px) { .ev-table tr > :nth-child(3) { display: none; } .ev-table th, .ev-table td { padding-right: 10px; } .ev-table tbody th { overflow-wrap: anywhere; min-width: 7em; } .ev-table table { font-size: .95rem; } }
+
+/* ---------- quotes ---------- */
+.ev-said { padding-block: clamp(30px, 6.4vh, 80px); background: var(--yellow); }
+.ev-page--y .ev-said:not(.ev-said--member) { background: var(--orange); }
+.ev-said figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: clamp(22px, 4.4vw, 76px); margin: 0; }
+.ev-said img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 8px solid #FFFFFF; border-radius: 24px; rotate: -2deg; }
+.ev-said blockquote { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, min(4.6vw, 8.4vh), 4.4rem); line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+.ev-said figcaption { margin-top: 18px; font-size: clamp(1.02rem, 1.25vw, 1.18rem); line-height: 1.5; }
+.ev-said--member { background: var(--page); border-top: 2px solid var(--ink); }
+.ev-said--member figure { display: block; max-width: 60rem; }
+.ev-said--member blockquote { font-size: clamp(1.5rem, min(3vw, 5.4vh), 2.7rem); line-height: 1.14; letter-spacing: -.03em; }
+.ev-said mark { padding: 0 .06em; background: linear-gradient(transparent 56%, var(--yellow) 56%, var(--yellow) 92%, transparent 92%); color: inherit; }
+@media (max-width: 700px) { .ev-said figure { grid-template-columns: minmax(0, 1fr); } }
+
+/* the overview article leads its country, across the whole row */
+.ev-posts .ev-post--wide { grid-column: 1 / -1 !important; }
+.ev-post--wide h3 { font-size: clamp(1.7rem, min(3.2vw, 6vh), 3rem); }
+.ev-top h1 { text-wrap: balance; }
