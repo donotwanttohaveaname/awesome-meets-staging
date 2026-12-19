@@ -26,20 +26,23 @@
   // unchanged; everyone else is sent as "Not in Finland" with the city and the country, plus `travel`: the cities of
   // their own country they could travel to (backend R2_TRAVEL has the same lists).
   // Iceland since 11 Dec 2026 (Anna, of the Reykjavík page: "add it to the form though"): Reykjavík, and travel to it, like Sweden.
-  var FINLAND = 'Finland', SWEDEN = 'Sweden', BELGIUM = 'Belgium', ICELAND = 'Iceland', ELSEWHERE = 'Elsewhere';
-  var LISTS = {}; LISTS[FINLAND] = 'city'; LISTS[SWEDEN] = 'citySE'; LISTS[BELGIUM] = 'cityBE'; LISTS[ICELAND] = 'cityIS';   // which list of cities opens under which country
-  var HUBS = {}; HUBS[SWEDEN] = ['Stockholm']; HUBS[BELGIUM] = ['Ghent', 'Antwerp', 'Brussels']; HUBS[ICELAND] = ['Reykjavík'];
+  // Estonia since 19 Dec 2026 (Anna: "add tallinn to the list everywhere too"): Tallinn, and travel to it. Needs the backend's R2_TRAVEL first.
+  var FINLAND = 'Finland', SWEDEN = 'Sweden', BELGIUM = 'Belgium', ICELAND = 'Iceland', ESTONIA = 'Estonia', ELSEWHERE = 'Elsewhere';
+  var LISTS = {}; LISTS[FINLAND] = 'city'; LISTS[SWEDEN] = 'citySE'; LISTS[BELGIUM] = 'cityBE'; LISTS[ICELAND] = 'cityIS'; LISTS[ESTONIA] = 'cityEE';   // which list of cities opens under which country
+  var HUBS = {}; HUBS[SWEDEN] = ['Stockholm']; HUBS[BELGIUM] = ['Ghent', 'Antwerp', 'Brussels']; HUBS[ICELAND] = ['Reykjavík']; HUBS[ESTONIA] = ['Tallinn'];
   var OPTIONS = {
     jobFunction: ['Founder / CEO', 'Marketing', 'Sales and business development', 'Product', 'Customer success and support', 'Communications and PR', 'HR and people', 'Design and creative', 'Engineering and IT', 'Data and analytics', 'Operations', 'Finance', 'Consulting', 'Other'],
     industry: ['B2B SaaS', 'B2B services', 'E-commerce and retail', 'Consumer brands', 'Finance and insurance', 'Health', 'Public sector and non-profit', 'Media and entertainment', 'Gaming', 'Industrial and manufacturing', 'Travel and hospitality', 'Agency', 'Other'],
     seniority: ['Junior', ['Mid', 'Mid-level'], 'Senior', 'Lead', 'Head of / Director', 'C-level / VP', 'Founder'],
-    where: [[FINLAND, 'Finland 🇫🇮'], [SWEDEN, 'Sweden 🇸🇪'], [BELGIUM, 'Belgium 🇧🇪'], [ICELAND, 'Iceland 🇮🇸'], [ELSEWHERE, 'Somewhere else 🌍']],
+    where: [[FINLAND, 'Finland 🇫🇮'], [SWEDEN, 'Sweden 🇸🇪'], [BELGIUM, 'Belgium 🇧🇪'], [ICELAND, 'Iceland 🇮🇸'], [ESTONIA, 'Estonia 🇪🇪'], [ELSEWHERE, 'Somewhere else 🌍']],
     city: [[HELSINKI, 'Helsinki region (Helsinki, Espoo, Vantaa)'], 'Tampere', 'Turku', 'Oulu', 'Jyväskylä', 'Kuopio', 'Lahti', 'Pori', 'Joensuu', 'Lappeenranta', 'Vaasa', [OTHER, 'Somewhere else in Finland']],
     citySE: ['Stockholm', [OTHER, 'Somewhere else in Sweden']],
     cityBE: ['Ghent', 'Antwerp', 'Brussels', [OTHER, 'Somewhere else in Belgium']],
     cityIS: ['Reykjavík', [OTHER, 'Somewhere else in Iceland']],
+    cityEE: ['Tallinn', [OTHER, 'Somewhere else in Estonia']],
     travelSE: ['Yes', 'No'],
     travelIS: ['Yes', 'No'],
+    travelEE: ['Yes', 'No'],
     travelBE: HUBS[BELGIUM],
     areas: ['Helsinki center', 'Ruoholahti and Jätkäsaari', 'Espoo Keilaniemi', 'Vantaa Tikkurila', 'Pasila', 'Hakaniemi', 'Sörnäinen', 'Kalasatama'],
     travelHelsinki: ['Yes', 'No'],
@@ -148,6 +151,7 @@
   function needsTampere() { return needsHelsinki() && pick() !== TAMPERE; }
   function needsStockholm() { return where() === SWEDEN && pick() === OTHER; }
   function needsReykjavik() { return where() === ICELAND && pick() === OTHER; }
+  function needsTallinn() { return where() === ESTONIA && pick() === OTHER; }
   function otherHubs() {   // Belgium: the cities on the list they could travel to, without their own
     if (where() !== BELGIUM || !pick()) return [];
     var own = cityName().toLowerCase();
@@ -156,6 +160,7 @@
   function travel() {
     if (needsStockholm()) return checked('travelSE')[0] === 'Yes' ? HUBS[SWEDEN].slice() : [];
     if (needsReykjavik()) return checked('travelIS')[0] === 'Yes' ? HUBS[ICELAND].slice() : [];
+    if (needsTallinn()) return checked('travelEE')[0] === 'Yes' ? HUBS[ESTONIA].slice() : [];
     var hubs = otherHubs();
     return checked('travelBE').filter(function (h) { return hubs.indexOf(h) > -1; });
   }
@@ -165,6 +170,7 @@
     q('citySE').hidden = w !== SWEDEN;
     q('cityBE').hidden = w !== BELGIUM;
     if (q('cityIS')) q('cityIS').hidden = w !== ICELAND;   // a page from before 11 Dec 2026 has no Iceland
+    if (q('cityEE')) q('cityEE').hidden = w !== ESTONIA;
     q('areas').hidden = city() !== HELSINKI;
     q('cityNote').hidden = city() === '' || city() === HELSINKI;   // everyone but the Helsinki region, other countries included
     // Anna, 4 Dec 2026: "in belgium and sweden and somewhere else - mention we're just rolling it out, so no match is guaranteed"
@@ -176,6 +182,7 @@
     q('travelTampere').hidden = !needsTampere();
     q('travelSE').hidden = !needsStockholm();
     if (q('travelIS')) q('travelIS').hidden = !needsReykjavik();
+    if (q('travelEE')) q('travelEE').hidden = !needsTallinn();
     var hubs = otherHubs();
     q('travelBE').hidden = !hubs.length;
     [].forEach.call(form.querySelectorAll('input[name="travelBE"]'), function (i) {
@@ -266,6 +273,7 @@
       bad = setError('travelTampere', needsTampere() && !checked('travelTampere').length) || bad;
       bad = setError('travelSE', needsStockholm() && !checked('travelSE').length) || bad;
       bad = setError('travelIS', needsReykjavik() && !checked('travelIS').length) || bad;
+      bad = setError('travelEE', needsTallinn() && !checked('travelEE').length) || bad;
       bad = setError('format', !checked('format').length) || bad;
       bad = setError('activities', activitiesBad()) || bad;
       return !bad;
