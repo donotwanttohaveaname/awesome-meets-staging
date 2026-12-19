@@ -168,8 +168,23 @@ a.nx-bar.is-on, a.nx-bar.is-on:hover { transform: translateX(clamp(8px, 1.2vw, 1
 .nx-steps p { margin-top: clamp(8px, 1.6vh, 16px); max-width: 29ch; font-size: clamp(.98rem, min(1.3vw, 2.5vh), 1.2rem); line-height: 1.45; text-wrap: pretty; }
 .nx-steps p strong { font-family: var(--font-heading); font-weight: 700; letter-spacing: -.01em; }
 
-/* ---------- 5. why bother: Anna's own text ---------- */
+/* ---------- 5. what one lunch could get you: four blocks, the outcome is the big thing ---------- */
 .nx-why { background: var(--page); }
+.nx-gets { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); margin: clamp(16px, 4vh, 44px) 0 0; padding: 0; list-style: none; }
+.nx-gets > li { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: clamp(128px, 22vh, 250px); padding: clamp(16px, 2.2vw, 34px); border-radius: 24px; color: var(--ink); }
+.nx-gets > li:nth-child(1) { grid-column: span 5; background: var(--pink); }
+.nx-gets > li:nth-child(2) { grid-column: span 7; background: var(--yellow); }
+.nx-gets > li:nth-child(3) { grid-column: span 4; background: var(--yellow); }
+.nx-gets > li:nth-child(4) { grid-column: span 8; background: var(--orange); }
+.nx-gets strong { font-family: var(--font-heading); font-size: clamp(1.9rem, min(4.2vw, 7.4vh), 4.2rem); font-weight: 700; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+.nx-gets span { max-width: 34ch; font-size: clamp(1.02rem, min(1.45vw, 2.8vh), 1.35rem); line-height: 1.35; }
+p.nx-why__last { margin: clamp(14px, 3.4vh, 36px) 0 0; font-family: var(--font-heading); font-size: clamp(1.3rem, min(2.6vw, 4.6vh), 2.4rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+p.nx-why__last mark { padding: 0 .06em; background: linear-gradient(transparent 56%, var(--yellow) 56%, var(--yellow) 92%, transparent 92%); color: inherit; }
+@media (max-width: 700px) {
+  .nx-gets > li:nth-child(n) { grid-column: 1 / -1; min-height: 0; padding: 18px 20px; gap: 6px; }
+  .nx-gets > li:nth-child(3) { background: var(--orange); }
+  .nx-gets > li:nth-child(4) { background: var(--pink); }
+}
 .nx-why__lines { margin-top: clamp(18px, 5vh, 56px); }
 .nx-why__lines > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: baseline; gap: 8px clamp(24px, 5vw, 80px); padding-block: clamp(14px, 3.8vh, 40px); border-top: 2px solid var(--ink); }
 .nx-why__lines h3 { font-size: clamp(1.4rem, min(3.2vw, 5.4vh), 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
@@ -843,7 +858,7 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   .nx .am-said__photo { transform-origin: 0 100%; animation: nxPop .6s var(--pop) .85s backwards; }
 
   /* ---------- waiting below the screen (only next.js puts .nx-wait on anything) ---------- */
-  .nx-wait .nx-wrap > h2, .nx-wait .nx-answer, .nx-wait .nx-steps li > *, .nx-wait .nx-bars > *, .nx-wait .nx-why__lines > div, .nx-wait.nx-reply .nx-reply__in > *,
+  .nx-wait .nx-wrap > h2, .nx-wait .nx-answer, .nx-wait .nx-steps li > *, .nx-wait .nx-bars > *, .nx-wait .nx-why__lines > div, .nx-wait .nx-gets > li, .nx-wait .nx-why__last, .nx-wait.nx-reply .nx-reply__in > *,
   .nx .prose > h2.nx-wait, .nx .prose > h2.nx-wait + * { opacity: 0; }
   .nx-wait .nx-steps::before { transform: scaleX(0); }
   .nx-wait .nx-steps li::before { transform: scale(0); }
@@ -873,6 +888,11 @@ html { --out: cubic-bezier(.16, 1, .3, 1); --pop: cubic-bezier(.2, 1.28, .4, 1);
   .nx-go .nx-why__lines > div:nth-child(2) { animation-delay: .34s; }
   .nx-go .nx-why__lines > div:nth-child(3) { animation-delay: .48s; }
   .nx-go .nx-why__lines mark { animation: nxMark .8s var(--out) 1.15s backwards; }
+  .nx-go .nx-gets > li:nth-child(1) { animation: nxWipe .7s var(--out) .15s backwards; }
+  .nx-go .nx-gets > li:nth-child(2) { animation: nxWipe .7s var(--out) .27s backwards; }
+  .nx-go .nx-gets > li:nth-child(3) { animation: nxWipe .7s var(--out) .39s backwards; }
+  .nx-go .nx-gets > li:nth-child(4) { animation: nxWipe .7s var(--out) .51s backwards; }
+  .nx-go .nx-why__last mark { animation: nxMark .8s var(--out) 1.15s backwards; }
   /* where are you: the same bars as the first screen, dealt in the same way */
   .nx-go .nx-bars--where > * { animation: nxDeal .75s var(--out) .25s backwards; }
   .nx-go .nx-bars--where > details { animation-delay: .37s; }
