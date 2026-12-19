@@ -194,11 +194,11 @@
 
   form.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.name === 'where' || t.name === 'city' || t.name === 'citySE' || t.name === 'cityBE' || t.name === 'cityIS') {
+    if (t.name === 'where' || t.name === 'city' || t.name === 'citySE' || t.name === 'cityBE' || t.name === 'cityIS' || t.name === 'cityEE') {
       // another country: a city or country typed for the last one would be wrong here
       if (t.name === 'where') ['cityOther', 'country'].forEach(function (id) { document.getElementById(id).value = ''; });
       syncCity();
-      ['where', 'city', 'citySE', 'cityBE', 'cityIS'].forEach(function (n) { setError(n, false); });
+      ['where', 'city', 'citySE', 'cityBE', 'cityIS', 'cityEE'].forEach(function (n) { setError(n, false); });
     }
     if (t.name === 'industry') syncIndustry();
     if (t.name && t.type === 'radio') setError(t.name, false);
@@ -266,6 +266,7 @@
       bad = setError('citySE', w === SWEDEN && !pick()) || bad;
       bad = setError('cityBE', w === BELGIUM && !pick()) || bad;
       bad = setError('cityIS', w === ICELAND && !pick()) || bad;
+      bad = setError('cityEE', w === ESTONIA && !pick()) || bad;
       bad = setError('areas', city() === HELSINKI && !checked('areas').length) || bad;
       bad = setError('cityOther', typesCity() && value('cityOther').length < 2) || bad;
       bad = setError('country', w === ELSEWHERE && value('country').length < 2) || bad;
