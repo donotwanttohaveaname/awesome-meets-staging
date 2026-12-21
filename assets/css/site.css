@@ -498,3 +498,5 @@ html[data-am-state="open"] .hero--join .am-live__bar, html[data-am-state="open"]
   .dock.is-up ~ #bmc-wbtn { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
   .dock.is-up ~ #bmc-wbtn + div { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
 }
+/* phone: footer links tall enough for a thumb (21 Dec 2026) */
+@media (max-width: 600px) { .site-footer nav { gap: 0 22px; } .site-footer nav a { display: inline-flex; align-items: center; min-height: 40px; } }
