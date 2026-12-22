@@ -227,3 +227,21 @@ html.nx-past .ev-page--o .nx-header .logo img, html.nx-past .ev-page--p .nx-head
 }
 /* "Worth a trip": a sticker under the name of the events from a country's short list */
 .ev-trip { display: inline-block; margin: 8px 0 2px; padding: 4px 12px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-family: var(--font-heading); font-weight: 600; font-size: .86rem; line-height: 1.3; rotate: -2deg; }
+
+/* ---------- the biggest events in Europe: ranked lists (tools/build_events.py, top_list) ---------- */
+.tp-rank span { font-size: .95rem; }
+.tp-rank b { margin-top: .02em; }
+.tp-counted { max-width: 46ch; margin-top: clamp(14px, 3vh, 32px); font-size: clamp(1.06rem, 1.35vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.tp-table td:first-child { width: 1.6em; padding-right: 10px; font-family: var(--font-heading); font-weight: 700; }
+.tp-table th, .tp-table td { padding-block: 6px; }
+.tp-table table { font-size: clamp(.94rem, 1.05vw, 1.05rem); }
+.tp-table tbody th { white-space: nowrap; }
+.tp-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.tp-page .ev-brief__in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); }
+.tp-page .ev-brief h2 { font-size: clamp(1.6rem, min(3.2vw, 6vh), 3rem); }
+.tp-counted { font-size: clamp(1rem, 1.2vw, 1.15rem); }
+@media (max-width: 900px) { .tp-page .ev-brief__in { grid-template-columns: minmax(0, 1fr); } .tp-table tbody th { white-space: normal; } }
+.tp-photo { display: block; width: 100%; max-width: 62ch; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 16px; border-radius: clamp(14px, 1.6vw, 22px); background: var(--gray-200); }
+.tp-wait { background: var(--yellow); }
+.tp-wait ul { max-width: 70ch; }
+@media (max-width: 600px) { .tp-table tr > :nth-child(3) { display: table-cell; } .tp-table tr > :nth-child(4) { display: none; } }

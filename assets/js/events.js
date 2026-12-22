@@ -9,13 +9,13 @@
 
   // ---- events that are over
   var cards = all('.ev').filter(function (c) {
-    if (c.getAttribute('data-end') >= today) return true;
+    if (c.hasAttribute('data-keep') || c.getAttribute('data-end') >= today) return true;   // a ranked list keeps an event that is over
     all('a[href="#' + c.id + '"]').forEach(function (a) { var li = a.closest('li'); if (li) li.hidden = true; });
     c.remove();
     return false;
   });
   var pick = document.querySelector('.ev-pick');
-  if (pick && pick.getAttribute('data-end') < today) pick.hidden = true;
+  if (pick && !pick.hasAttribute('data-keep') && pick.getAttribute('data-end') < today) pick.hidden = true;
   var months = all('.ev-month');
 
   // ---- filters
