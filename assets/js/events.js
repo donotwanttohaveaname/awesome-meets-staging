@@ -24,7 +24,7 @@
   function shown() { return cards.filter(function (c) { return !c.hidden; }); }
   function draw() {
     cards.forEach(function (c) {
-      c.hidden = !!(where && c.getAttribute('data-where') !== where) || !!(only.free && !c.hasAttribute('data-free')) || !!(only.english && !c.hasAttribute('data-english'));
+      c.hidden = !!(where && c.getAttribute('data-where') !== where) || !!(only.free && !c.hasAttribute('data-free')) || !!(only.english && !c.hasAttribute('data-english')) || !!(only.trip && !c.hasAttribute('data-trip'));
     });
     months.forEach(function (m) { m.hidden = !all('.ev', m).some(function (c) { return !c.hidden; }); });
     var n = shown().length;
