@@ -460,6 +460,7 @@ html[data-am-state="open"] .hero--join .am-live__bar, html[data-am-state="open"]
 }
 @media (max-width: 720px) {
   .site-nav a:not(.btn) { display: none; }
+  .has-dock .site-nav a.site-nav__in { display: inline; white-space: nowrap; }   /* where the header button moves to the bottom bar there is room for the members' way in; elsewhere on a phone it is in the footer */
   .hero { padding-block: 52px 48px; }
   .section { padding-block: 52px; }
   .letter { padding: 24px 22px; }
