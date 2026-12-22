@@ -753,6 +753,7 @@ html[data-am-state="waitlist"] .nx .hero--join .am-live { display: none; }
   .nx .page-hero { min-height: 0; padding-block: 24px 32px; }
   .nx-read { grid-template-columns: minmax(0, 1fr); }
   .nx .page-hero h1 { font-size: clamp(2.1rem, 10.4vw, 3.2rem); }
+  .nx .page-hero h1.h1--long { font-size: clamp(1.7rem, 9vw, 3.2rem); }   /* "Awesome Marketers" stays on one line and inside a 320 px phone (audit, 22 Dec 2026) */
   .nx .prose { display: block; }
   .nx .prose > h2, .nx .prose > h2:first-child { margin-top: 32px; padding: 14px 0 0; }
   .nx .prose > h2:first-child { margin-top: 0; }
