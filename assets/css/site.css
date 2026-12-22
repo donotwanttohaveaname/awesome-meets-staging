@@ -493,7 +493,7 @@ html[data-am-state="open"] .hero--join .am-live__bar, html[data-am-state="open"]
 @media (max-width: 720px) {
   #bmc-wbtn { width: 52px !important; height: 52px !important; right: 14px !important; bottom: calc(14px + env(safe-area-inset-bottom)) !important; }
   #bmc-wbtn img { width: 30px !important; height: 30px !important; }
-  #bmc-wbtn + div { right: 76px !important; bottom: calc(14px + env(safe-area-inset-bottom)) !important; }
+  #bmc-wbtn + div { display: none !important; }   /* the message covered text on phones; the button stays (audit, 22 Dec 2026) */
   /* while the waitlist button is docked at the bottom, the coffee button sits above it, never on it */
   .dock.is-up ~ #bmc-wbtn { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
   .dock.is-up ~ #bmc-wbtn + div { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
