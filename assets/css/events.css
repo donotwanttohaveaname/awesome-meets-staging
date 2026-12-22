@@ -220,3 +220,8 @@ html.nx-past .ev-page--o .nx-header .logo img, html.nx-past .ev-page--p .nx-head
 }
 @media (min-width: 601px) and (max-width: 900px) { .ev-posts .ev-post--wide:nth-last-child(even) ~ .ev-post:last-child { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .ev-posts .ev-post { grid-column: 1 / -1 !important; } }
+/* a long list under a wide card (Belgium has eleven): the last row is never two cards beside a gap, or one alone */
+@media (min-width: 901px) {
+  .ev-posts .ev-post--wide ~ .ev-post:nth-child(3n+2):nth-child(n+8):nth-last-child(2), .ev-posts .ev-post--wide ~ .ev-post:nth-child(3n+2):nth-child(n+8):nth-last-child(2) ~ .ev-post { grid-column: span 3; }
+  .ev-posts .ev-post--wide ~ .ev-post:nth-child(3n+2):nth-child(n+8):last-child { grid-column: 1 / -1; }
+}
