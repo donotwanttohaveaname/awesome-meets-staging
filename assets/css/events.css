@@ -243,5 +243,7 @@ html.nx-past .ev-page--o .nx-header .logo img, html.nx-past .ev-page--p .nx-head
 @media (max-width: 900px) { .tp-page .ev-brief__in { grid-template-columns: minmax(0, 1fr); } .tp-table tbody th { white-space: normal; } }
 .tp-photo { display: block; width: 100%; max-width: 62ch; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 16px; border-radius: clamp(14px, 1.6vw, 22px); background: var(--gray-200); }
 .tp-wait { background: var(--yellow); }
-.tp-wait ul { max-width: 70ch; }
+.tp-wait ul { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(18px, 3vw, 40px); }
+.tp-wait h3 { font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.tp-wait .ev-facts { display: grid; gap: 4px; margin-top: 8px; }
 @media (max-width: 600px) { .tp-table tr > :nth-child(3) { display: table-cell; } .tp-table tr > :nth-child(4) { display: none; } }
